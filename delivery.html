@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ShopSphere - Delivery Workspace</title>
+  <link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="brand-area">
+      <a href="index.html" class="logo">ShopSphere</a>
+      <span class="role-badge">Delivery</span>
+    </div>
+    <div class="nav-links">
+      <a href="#">Profile</a>
+      <a href="logout.php" class="btn-outline">Log out</a>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <ul>
+        <li><a href="#" class="active">Assigned orders</a></li>
+        <li><a href="#">History</a></li>
+        <li><a href="#">Earnings</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <h2>Assigned deliveries</h2>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <p>Today</p>
+          <h2>5 orders</h2>
+        </div>
+        <div class="stat-card">
+          <p>Delivered</p>
+          <h2>3</h2>
+        </div>
+        <div class="stat-card">
+          <p>Earnings today</p>
+          <h2>$14.50</h2>
+        </div>
+      </div>
+
+      <!-- Order 1 -->
+      <div class="panel">
+        <div class="page-header" style="margin-bottom:8px;">
+          <h3>#SS-10482</h3>
+          <span id="badge-1" class="badge badge-yellow">Picked Up</span>
+        </div>
+        <p style="font-size:13px; color:#64748b; margin-bottom:14px;">
+          House 12, Road 5, Dhaka<br>
+          Customer: +880 17XX-XXXXXX
+        </p>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-outline" onclick="updateDeliveryStatus('badge-1', 'Picked Up', this)">Picked Up</button>
+          <button class="btn" onclick="updateDeliveryStatus('badge-1', 'Out for Delivery', this)">Out for Delivery</button>
+          <button class="btn-outline" onclick="updateDeliveryStatus('badge-1', 'Delivered', this)">Delivered</button>
+        </div>
+      </div>
+
+      <!-- Order 2 -->
+      <div class="panel">
+        <div class="page-header" style="margin-bottom:8px;">
+          <h3>#SS-10485</h3>
+          <span id="badge-2" class="badge badge-yellow">Assigned</span>
+        </div>
+        <p style="font-size:13px; color:#64748b; margin-bottom:14px;">
+          Flat 4B, Road 11, Mirpur<br>
+          Customer: +880 18XX-XXXXXX
+        </p>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-outline" onclick="updateDeliveryStatus('badge-2', 'Picked Up', this)">Picked Up</button>
+          <button class="btn" onclick="updateDeliveryStatus('badge-2', 'Out for Delivery', this)">Out for Delivery</button>
+          <button class="btn-outline" onclick="updateDeliveryStatus('badge-2', 'Delivered', this)">Delivered</button>
+        </div>
+      </div>
+
+      <!-- Recent History -->
+      <div class="panel">
+        <h3 style="margin-bottom:10px;">Recent history</h3>
+        <div class="list-row">
+          <span>#SS-10470</span>
+          <span>Delivered</span>
+          <strong>$3.00</strong>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

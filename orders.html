@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ShopSphere - Order Tracking</title>
+  <link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="brand-area">
+      <a href="index.html" class="logo">ShopSphere</a>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Storefront</a>
+      <a href="orders.html">My Orders</a>
+      <a href="auth.html">Profile</a>
+    </div>
+  </header>
+
+  <main class="main-content" style="margin: 0 auto;">
+    <div class="page-header">
+      <h2>Order #SS-10482</h2>
+      <span class="badge badge-yellow">Out for Delivery</span>
+    </div>
+
+    <!-- 5-Step Status Bar -->
+    <div class="panel">
+      <div class="progress-steps">
+        <div class="step completed"><div class="step-bar"></div><span>Placed</span></div>
+        <div class="step completed"><div class="step-bar"></div><span>Processing</span></div>
+        <div class="step completed"><div class="step-bar"></div><span>Picked up</span></div>
+        <div class="step completed"><div class="step-bar"></div><span>Out for Delivery</span></div>
+        <div class="step"><div class="step-bar"></div><span>Delivered</span></div>
+      </div>
+    </div>
+
+    <!-- Order Items & Delivery Info -->
+    <div class="two-col">
+      <div class="panel">
+        <h3 style="margin-bottom:12px;">Items</h3>
+        <div class="list-row"><span>Wireless Earbuds × 1</span><span>$29.00</span></div>
+        <div class="list-row"><span>Steel Water Bottle × 2</span><span>$24.00</span></div>
+        <div class="list-row" style="font-weight:bold;"><span>Total</span><span>$53.00</span></div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-bottom:12px;">Delivery</h3>
+        <p style="font-size:14px; color:#475569;">
+          <strong>Rahim Uddin</strong><br>
+          +880 17XX-XXXXXX<br>
+          House 12, Road 5, Dhaka
+        </p>
+      </div>
+    </div>
+
+    <!-- Rate and Review -->
+    <div class="panel">
+      <h3 style="margin-bottom:12px;">Rate and review</h3>
+      <form onsubmit="event.preventDefault(); alert('Thank you! Your review has been submitted.');">
+        <div class="form-group" style="max-width:180px;">
+          <select>
+            <option>5 stars</option>
+            <option>4 stars</option>
+            <option>3 stars</option>
+            <option>2 stars</option>
+            <option>1 star</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <input type="text" placeholder="Write your review..." required>
+        </div>
+        <button type="submit" class="btn">Submit review</button>
+      </form>
+    </div>
+  </main>
+
+</body>
+</html>

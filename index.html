@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ShopSphere - Customer Storefront</title>
+  <link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="brand-area">
+      <a href="index.html" class="logo">ShopSphere</a>
+      <input type="text" id="searchInput" onkeyup="searchProducts()" class="search-bar" placeholder="Search products...">
+    </div>
+    <div class="nav-links">
+      <a href="orders.html">Cart (<span id="cart-count">2</span>)</a>
+      <a href="orders.html">My Orders</a>
+      <a href="auth.html">Profile / Login</a>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Left Filter Sidebar -->
+    <aside class="sidebar">
+      <h4>Category</h4>
+      <ul>
+        <li><button class="cat-btn active" onclick="filterCategory('all', this)">All products</button></li>
+        <li><button class="cat-btn" onclick="filterCategory('electronics', this)">Electronics</button></li>
+        <li><button class="cat-btn" onclick="filterCategory('fashion', this)">Fashion</button></li>
+        <li><button class="cat-btn" onclick="filterCategory('home', this)">Home</button></li>
+      </ul>
+
+      <h4>Price</h4>
+      <select>
+        <option>$0 - $100</option>
+        <option>$0 - $25</option>
+        <option>$25 - $50</option>
+      </select>
+
+      <h4>Rating</h4>
+      <select>
+        <option>4 stars and up</option>
+        <option>3 stars and up</option>
+      </select>
+    </aside>
+
+    <!-- Main Product Grid -->
+    <main class="main-content">
+      <div class="page-header">
+        <h2>All products</h2>
+        <select style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px;">
+          <option>Sort: Popular</option>
+          <option>Price: Low to High</option>
+        </select>
+      </div>
+
+      <div class="product-grid">
+        <div class="product-card" data-category="electronics">
+          <div class="product-img">Wireless Earbuds</div>
+          <h3>Wireless Earbuds</h3>
+          <p class="product-meta">TechHive • Rating 4.6</p>
+          <div class="product-bottom">
+            <span class="price">$29.00</span>
+            <button class="btn" onclick="addToCart('Wireless Earbuds')">Add to cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="fashion">
+          <div class="product-img">Cotton Panjabi</div>
+          <h3>Cotton Panjabi</h3>
+          <p class="product-meta">DeshiThread • Rating 4.8</p>
+          <div class="product-bottom">
+            <span class="price">$18.50</span>
+            <button class="btn" onclick="addToCart('Cotton Panjabi')">Add to cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="home">
+          <div class="product-img">Steel Water Bottle</div>
+          <h3>Steel Water Bottle</h3>
+          <p class="product-meta">HomeCraft • Rating 4.3</p>
+          <div class="product-bottom">
+            <span class="price">$12.00</span>
+            <button class="btn" onclick="addToCart('Steel Water Bottle')">Add to cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="fashion">
+          <div class="product-img">Leather Wallet</div>
+          <h3>Leather Wallet</h3>
+          <p class="product-meta">UrbanHide • Rating 4.5</p>
+          <div class="product-bottom">
+            <span class="price">$15.00</span>
+            <button class="btn" onclick="addToCart('Leather Wallet')">Add to cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="home">
+          <div class="product-img">Desk Lamp</div>
+          <h3>Desk Lamp</h3>
+          <p class="product-meta">BrightCo • Rating 4.2</p>
+          <div class="product-bottom">
+            <span class="price">$22.00</span>
+            <button class="btn" onclick="addToCart('Desk Lamp')">Add to cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="fashion">
+          <div class="product-img">Running Shoes</div>
+          <h3>Running Shoes</h3>
+          <p class="product-meta">StrideX • Rating 4.7</p>
+          <div class="product-bottom">
+            <span class="price">$44.00</span>
+            <button class="btn" onclick="addToCart('Running Shoes')">Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

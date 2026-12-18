@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ShopSphere - Admin Console</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="brand-area">
+      <a href="index.html" class="logo">ShopSphere</a>
+      <span class="role-badge">Admin</span>
+    </div>
+    <div class="nav-links">
+      <a href="#">Profile</a>
+      <a href="logout.php" class="btn-outline">Log out</a>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <ul>
+        <li><a href="#" class="active">Analytics</a></li>
+        <li><a href="#">Users</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Orders</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <h2>Marketplace analytics</h2>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <p>Revenue</p>
+          <h2>$48.2k</h2>
+        </div>
+        <div class="stat-card">
+          <p>Orders</p>
+          <h2>1,284</h2>
+        </div>
+        <div class="stat-card">
+          <p>Users</p>
+          <h2>3,902</h2>
+        </div>
+        <div class="stat-card">
+          <p>Pending approvals</p>
+          <h2>9</h2>
+        </div>
+      </div>
+
+      <!-- 7-Day CSS Bar Chart -->
+      <div class="panel">
+        <h3 style="margin-bottom:10px;">Sales, last 7 days</h3>
+        <div class="bar-chart">
+          <div class="bar" style="height: 45%;"></div>
+          <div class="bar" style="height: 65%;"></div>
+          <div class="bar" style="height: 55%;"></div>
+          <div class="bar" style="height: 80%;"></div>
+          <div class="bar" style="height: 70%;"></div>
+          <div class="bar" style="height: 100%;"></div>
+          <div class="bar" style="height: 88%;"></div>
+        </div>
+      </div>
+
+      <!-- Approvals Queue -->
+      <div class="panel">
+        <h3 style="margin-bottom:12px;">Approvals</h3>
+
+        <div class="list-row">
+          <span>DeshiThread</span>
+          <span>Seller</span>
+          <span id="app-1" class="badge badge-yellow">Pending</span>
+          <div>
+            <button class="btn" onclick="handleApproval('app-1', 'Approved')">Approve</button>
+            <button class="btn-outline" onclick="handleApproval('app-1', 'Blocked')">Block</button>
+          </div>
+        </div>
+
+        <div class="list-row">
+          <span>Kamal Hossain</span>
+          <span>Delivery</span>
+          <span id="app-2" class="badge badge-yellow">Pending</span>
+          <div>
+            <button class="btn" onclick="handleApproval('app-2', 'Approved')">Approve</button>
+            <button class="btn-outline" onclick="handleApproval('app-2', 'Blocked')">Block</button>
+          </div>
+        </div>
+
+        <div class="list-row">
+          <span>Phone Case (TechHive)</span>
+          <span>Listing</span>
+          <span id="app-3" class="badge badge-yellow">Pending</span>
+          <div>
+            <button class="btn" onclick="handleApproval('app-3', 'Approved')">Approve</button>
+            <button class="btn-outline" onclick="handleApproval('app-3', 'Blocked')">Block</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ShopSphere - Seller Workspace</title>
+  <link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="brand-area">
+      <a href="index.html" class="logo">ShopSphere</a>
+      <span class="role-badge">Seller</span>
+    </div>
+    <div class="nav-links">
+      <a href="#">Profile</a>
+      <a href="logout.php" class="btn-outline">Log out</a>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <ul>
+        <li><a href="#" class="active">Overview</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Inventory</a></li>
+        <li><a href="#">Orders</a></li>
+        <li><a href="#">Sales</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <h2>Seller overview</h2>
+        <button class="btn" onclick="alert('Add Product form opened!')">Add product</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <p>Sales this month</p>
+          <h2>$2,480</h2>
+        </div>
+        <div class="stat-card">
+          <p>Orders to process</p>
+          <h2>7</h2>
+        </div>
+        <div class="stat-card">
+          <p>Low-stock items</p>
+          <h2>2</h2>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-bottom:12px;">My products</h3>
+        <div class="list-row">
+          <span>Wireless Earbuds</span>
+          <span>$29.00</span>
+          <span>34 in stock</span>
+          <span class="badge badge-green">Approved</span>
+          <button class="btn-outline">Edit</button>
+        </div>
+        <div class="list-row">
+          <span>Desk Lamp</span>
+          <span>$22.00</span>
+          <span>3 in stock</span>
+          <span class="badge badge-yellow">Low stock</span>
+          <button class="btn-outline">Edit</button>
+        </div>
+        <div class="list-row">
+          <span>Phone Case</span>
+          <span>$9.00</span>
+          <span>Pending review</span>
+          <span class="badge badge-yellow">Pending</span>
+          <button class="btn-outline">Edit</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-bottom:12px;">New orders</h3>
+        <div class="list-row">
+          <span>#SS-10488 • Desk Lamp</span>
+          <select style="padding:6px 10px; border:1px solid #cbd5e1; border-radius:6px;">
+            <option>Processing</option>
+            <option>Ready for Pickup</option>
+          </select>
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
