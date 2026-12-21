@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ShopSphere - Customer Storefront</title>
+  <link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="brand-area">
+      <a href="index.html" class="logo">ShopSphere</a>
+      <input type="text" id="searchInput" onkeyup="searchProducts()" class="search-bar" placeholder="Search products...">
+    </div>
+    <div class="nav-links">
+      <a href="orders.html">Cart (<span id="cart-count">2</span>)</a>
+      <a href="orders.html">My Orders</a>
+      <a href="auth.html">Profile / Login</a>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Left Filter Sidebar -->
+    <aside class="sidebar">
+      <h4>Category</h4>
+      <ul>
+        <li><button class="cat-btn active" onclick="filterCategory('all', this)">All products</button></li>
+        <li><button class="cat-btn" onclick="filterCategory('electronics', this)">Electronics</button></li>
+        <li><button class="cat-btn" onclick="filterCategory('fashion', this)">Fashion</button></li>
+        <li><button class="cat-btn" onclick="filterCategory('home', this)">Home</button></li>
+      </ul>
+
+      <h4>Price</h4>
+      <select>
+        <option>$0 - $100</option>
+        <option>$0 - $25</option>
+        <option>$25 - $50</option>
+      </select>
+
+      <h4>Rating</h4>
+      <select>
+        <option>4 stars and up</option>
+        <option>3 stars and up</option>
+      </select>
+    </aside>
+
+    <!-- Main Product Grid -->
+    <main class="main-content">
+      <div class="page-header">
+        <h2>All products</h2>
+        <select style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px;">
+          <option>Sort: Popular</option>
+          <option>Price: Low to High</option>
+        </select>
+      </div>
+
+      <div class="product-grid">
+        <div class="product-card" data-category="electronics">
+          <div class="product-img">
+          <img src="images/Wireless Earbuds.webp" alt="Wireless Earbuds">
+          </div>
+          <h3>Wireless Earbuds</h3>
+          <p class="product-meta">TechHive • Rating 4.6</p>
+          <div class="product-bottom">
+            <span class="price">$29.00</span>
+            <button class="btn" onclick="addToCart('Wireless Earbuds')">Add to cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="fashion">
+          <div class="product-img">
+          <img src="images/Cotton Panjabi.webp" alt="Cotton Panjabi">
+        </div>
+          <h3>Cotton Panjabi</h3>
+          <p class="product-meta">DeshiThread • Rating 4.8</p>
+          <div class="product-bottom">
+            <span class="price">$18.50</span>
+            <button class="btn" onclick="addToCart('Cotton Panjabi')">Add to cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="home">
+          <div class="product-img">
+          <img src="images/Steel Water Bottle.webp" alt="Steel Water Bottle">
+          </div>
+          <h3>Steel Water Bottle</h3>
+          <p class="product-meta">HomeCraft • Rating 4.3</p>
+          <div class="product-bottom">
+            <span class="price">$12.00</span>
+            <button class="btn" onclick="addToCart('Steel Water Bottle')">Add to cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="fashion">
+          <div class="product-img">
+          <img src="images/Leather Wallet.webp" alt="Leather Wallet">
+          </div>
+          <h3>Leather Wallet</h3>
+          <p class="product-meta">UrbanHide • Rating 4.5</p>
+          <div class="product-bottom">
+            <span class="price">$15.00</span>
+            <button class="btn" onclick="addToCart('Leather Wallet')">Add to cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="home">
+          <div class="product-img">
+          <img src="images/Desk Lamp.webp" alt="Desk Lamp">
+          </div>
+          <h3>Desk Lamp</h3>
+          <p class="product-meta">BrightCo • Rating 4.2</p>
+          <div class="product-bottom">
+            <span class="price">$22.00</span>
+            <button class="btn" onclick="addToCart('Desk Lamp')">Add to cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="fashion">
+          <div class="product-img">
+          <img src="images/Running Shoes.webp" alt="Running Shoes">
+        </div>
+          <h3>Running Shoes</h3>
+          <p class="product-meta">StrideX • Rating 4.7</p>
+          <div class="product-bottom">
+            <span class="price">$44.00</span>
+            <button class="btn" onclick="addToCart('Running Shoes')">Add to cart</button>
+          </div>
+        </div>
+        <div class="product-card" data-category="electronics">
+        <div class="product-img">
+          <img src="images/Smart Watch.webp" alt="Smart Watch">
+        </div>
+        <h3>Smart Watch</h3>
+        <p class="product-meta">TechHive • Rating 4.5</p>
+        <div class="product-bottom">
+          <span class="price">$39.00</span>
+          <button class="btn" onclick="addToCart('Smart Watch')">Add to cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="fashion">
+        <div class="product-img">
+          <img src="images/Backpack.webp" alt="Backpack">
+        </div>
+        <h3>Backpack</h3>
+        <p class="product-meta">UrbanHide • Rating 4.4</p>
+        <div class="product-bottom">
+          <span class="price">$25.00</span>
+          <button class="btn" onclick="addToCart('Backpack')">Add to cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="electronics">
+        <div class="product-img">
+          <img src="images/Bluetooth Speaker.webp" alt="Bluetooth Speaker">
+        </div>
+        <h3>Bluetooth Speaker</h3>
+        <p class="product-meta">SoundPeak • Rating 4.6</p>
+        <div class="product-bottom">
+          <span class="price">$34.00</span>
+          <button class="btn" onclick="addToCart('Bluetooth Speaker')">Add to cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="home">
+        <div class="product-img">
+          <img src="images/Ceramic Mug.webp" alt="Ceramic Mug">
+        </div>
+        <h3>Ceramic Mug</h3>
+        <p class="product-meta">HomeCraft • Rating 4.7</p>
+        <div class="product-bottom">
+          <span class="price">$9.50</span>
+          <button class="btn" onclick="addToCart('Ceramic Mug')">Add to cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="fashion">
+        <div class="product-img">
+          <img src="images/Sunglasses.webp" alt="Sunglasses">
+        </div>
+        <h3>Sunglasses</h3>
+        <p class="product-meta">StrideX • Rating 4.3</p>
+        <div class="product-bottom">
+          <span class="price">$16.00</span>
+          <button class="btn" onclick="addToCart('Sunglasses')">Add to cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="home">
+        <div class="product-img">
+          <img src="images/Table Clock.webp" alt="Table Clock">
+        </div>
+        <h3>Table Clock</h3>
+        <p class="product-meta">BrightCo • Rating 4.5</p>
+        <div class="product-bottom">
+          <span class="price">$19.00</span>
+          <button class="btn" onclick="addToCart('Table Clock')">Add to cart</button>
+        </div>
+      </div>
+      <div class="product-card" data-category="electronics">
+        <div class="product-img">
+          <img src="images/Mechanical Keyboard.webp" alt="Mechanical Keyboard">
+        </div>
+        <h3>Mechanical Keyboard</h3>
+        <p class="product-meta">TechHive • Rating 4.8</p>
+        <div class="product-bottom">
+          <span class="price">$55.00</span>
+          <button class="btn" onclick="addToCart('Mechanical Keyboard')">Add to cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="fashion">
+        <div class="product-img">
+          <img src="images/Denim Jacket.webp" alt="Denim Jacket">
+        </div>
+        <h3>Denim Jacket</h3>
+        <p class="product-meta">DeshiThread • Rating 4.6</p>
+        <div class="product-bottom">
+          <span class="price">$38.00</span>
+          <button class="btn" onclick="addToCart('Denim Jacket')">Add to cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="home">
+        <div class="product-img">
+          <img src="images/Throw Pillow.webp" alt="Throw Pillow">
+        </div>
+        <h3>Throw Pillow</h3>
+        <p class="product-meta">HomeCraft • Rating 4.5</p>
+        <div class="product-bottom">
+          <span class="price">$14.00</span>
+          <button class="btn" onclick="addToCart('Throw Pillow')">Add to cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="electronics">
+        <div class="product-img">
+          <img src="images/Wireless Mouse.webp" alt="Wireless Mouse">
+        </div>
+        <h3>Wireless Mouse</h3>
+        <p class="product-meta">SoundPeak • Rating 4.4</p>
+        <div class="product-bottom">
+          <span class="price">$18.00</span>
+          <button class="btn" onclick="addToCart('Wireless Mouse')">Add to cart</button>
+        </div>
+      </div>
+      <div class="product-card" data-category="electronics">
+        <div class="product-img">
+          <img src="images/Power Bank.webp" alt="Power Bank">
+        </div>
+        <h3>Power Bank</h3>
+        <p class="product-meta">TechHive • Rating 4.7</p>
+        <div class="product-bottom">
+          <span class="price">$24.00</span>
+          <button class="btn" onclick="addToCart('Power Bank')">Add to cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="fashion">
+        <div class="product-img">
+          <img src="images/Hoodie.webp" alt="Hoodie">
+        </div>
+        <h3>Hoodie</h3>
+        <p class="product-meta">DeshiThread • Rating 4.6</p>
+        <div class="product-bottom">
+          <span class="price">$28.00</span>
+          <button class="btn" onclick="addToCart('Hoodie')">Add to cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="home">
+        <div class="product-img">
+          <img src="images/Wall Art Frame.webp" alt="Wall Art Frame">
+        </div>
+        <h3>Wall Art Frame</h3>
+        <p class="product-meta">HomeCraft • Rating 4.4</p>
+        <div class="product-bottom">
+          <span class="price">$21.00</span>
+          <button class="btn" onclick="addToCart('Wall Art Frame')">Add to cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="fashion">
+        <div class="product-img">
+          <img src="images/Leather Belt.webp" alt="Leather Belt">
+        </div>
+        <h3>Leather Belt</h3>
+        <p class="product-meta">UrbanHide • Rating 4.5</p>
+        <div class="product-bottom">
+          <span class="price">$13.50</span>
+          <button class="btn" onclick="addToCart('Leather Belt')">Add to cart</button>
+        </div>
+      </div>
+      <div class="product-card" data-category="electronics">
+        <div class="product-img">
+          <img src="images/Laptop Stand.webp" alt="Laptop Stand">
+        </div>
+        <h3>Laptop Stand</h3>
+        <p class="product-meta">TechHive • Rating 4.6</p>
+        <div class="product-bottom">
+          <span class="price">$27.00</span>
+          <button class="btn" onclick="addToCart('Laptop Stand')">Add to cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="fashion">
+        <div class="product-img">
+          <img src="images/Canvas Tote Bag.webp" alt="Canvas Tote Bag">
+        </div>
+        <h3>Canvas Tote Bag</h3>
+        <p class="product-meta">DeshiThread • Rating 4.5</p>
+        <div class="product-bottom">
+          <span class="price">$11.00</span>
+          <button class="btn" onclick="addToCart('Canvas Tote Bag')">Add to cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="home">
+        <div class="product-img">
+          <img src="images/Scented Candle.webp" alt="Scented Candle">
+        </div>
+        <h3>Scented Candle</h3>
+        <p class="product-meta">HomeCraft • Rating 4.7</p>
+        <div class="product-bottom">
+          <span class="price">$12.50</span>
+          <button class="btn" onclick="addToCart('Scented Candle')">Add to cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-category="electronics">
+        <div class="product-img">
+          <img src="images/USB-C Hub.webp" alt="USB-C Hub">
+        </div>
+        <h3>USB-C Hub</h3>
+        <p class="product-meta">SoundPeak • Rating 4.4</p>
+        <div class="product-bottom">
+          <span class="price">$22.50</span>
+          <button class="btn" onclick="addToCart('USB-C Hub')">Add to cart</button>
+        </div>
+      </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
